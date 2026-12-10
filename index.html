@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en" data-lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Al-Quran</title>
-<meta name="claude:search" content="The complete Quran to read online: all 114 surahs and 6,236 verses in Arabic, English spelling (transliteration), English and Urdu meaning, with Bangla summaries and Bangla meaning for the short surahs. A plus button on every verse opens context and notes. Each surah has its own line drawing; green vines climb both sides. Has search, a juz list, bookmarks and continue reading.">
+<meta name="claude:search" content="The complete Quran to read online: all 114 surahs and 6,236 verses in Arabic with English spelling (transliteration) and a full verse-by-verse translation in English (Pickthall) or Bangla (Muhiuddin Khan), switched from the top menu. Each passage opens with one short summary, and key verses carry a note. The whole site, including surah introductions, works in English or Bangla. Has search in both languages, a juz list, bookmarks and continue reading.">
+<script>try{const u=new URLSearchParams(location.search).get("lang"),l=u==="bn"||u==="en"?u:JSON.parse(localStorage.getItem("quran-lang"));document.documentElement.dataset.lang=l==="bn"||l==="en"?l:(navigator.language||"").startsWith("bn")?"bn":"en";document.documentElement.lang=document.documentElement.dataset.lang}catch(e){}</script>
 <style>
 /* VOICE calm, welcoming, reverent
    IDEA reading in a garden: leafy vines climb both edges of a plain white page
@@ -26,6 +27,8 @@ h1,h2,h3{font-family:"El Messiri",Georgia,serif;font-weight:600;line-height:1.15
 a{color:var(--head)}button,input,select{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--co);outline-offset:2px}
 .ar{font-family:"Amiri Quran","Traditional Arabic",serif;direction:rtl;text-align:right}
 [hidden]{display:none!important}
+:root[data-lang=bn] .xe,:root:not([data-lang=bn]) .xb{display:none!important}
+:root[data-lang=bn] body{font-family:"Hind Siliguri","Alegreya Sans",system-ui,sans-serif}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 
@@ -40,6 +43,24 @@ a{color:var(--head)}button,input,select{font:inherit;color:inherit}:focus-visibl
 <div class="vine l" aria-hidden="true"><svg id="vl"></svg></div><div class="vine r" aria-hidden="true"><svg id="vr"></svg></div>
 <div id="page">
 <div id="top" aria-hidden="true"><svg id="vt"></svg></div><div id="wm" aria-hidden="true"></div>
+<style>
+#gh{position:sticky;top:0;z-index:4;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+#gh .in{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding-block:8px;max-width:1100px}
+#gh .brand{font-family:"El Messiri",Georgia,serif;font-size:22px;font-weight:600;color:var(--head);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;gap:8px}
+#gh .brand .ar{font-size:24px;line-height:1;color:var(--tqt)}
+#gh select{height:44px;border:1.500px solid var(--tq);border-radius:22px;background:var(--bg);padding:0 12px;max-width:240px}#gh #vs{max-width:130px}
+#gh .grow{flex:1}
+#lang{border-color:var(--cob)}#lang button{min-height:40px;padding:0 15px;font-weight:500}#lang button[lang=bn]{font-family:"Hind Siliguri",sans-serif}
+.lk{display:inline-flex;align-items:center;min-height:44px;background:none;border:0;padding:0 4px;font-weight:700;color:var(--head);cursor:pointer;text-decoration:none}.lk:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:700px){#gh .brand .xe,#gh .brand .xb{display:none!important}#gh .grow{display:none}#gh .rd #ss{flex:1}#gh #vs{flex:0 0 104px}#gh .rd{order:3;width:100%;display:flex;gap:8px}#gh .sr{margin-left:auto}}
+</style>
+<header id="gh"><nav class="in" aria-label="Main">
+<a class="brand" href="#home"><span class="ar" lang="ar">القرآن</span><span class="xe">Al-Quran</span><span class="xb" lang="bn">আল-কুরআন</span></a>
+<span class="rd" hidden><select id="ss" aria-label="Surah"></select><select id="vs" aria-label="Verse"></select></span>
+<span class="grow"></span>
+<a class="lk sr" href="#search"><span class="xe">Search</span><span class="xb" lang="bn">খুঁজুন</span></a>
+<div class="seg" id="lang" role="group" aria-label="Translation language / অনুবাদের ভাষা"><button type="button" data-l="en" lang="en">English</button><button type="button" data-l="bn" lang="bn">বাংলা</button></div>
+</nav></header>
 
 <style>
 #hero{text-align:center;padding-block:clamp(14px,2.500vw,28px) 8px}#ha{max-width:620px;margin:0 auto}
@@ -59,58 +80,73 @@ a{color:var(--head)}button,input,select{font:inherit;color:inherit}:focus-visibl
 @media(max-width:600px){.find{margin-top:20px}.find .go{padding:0 18px}}
 </style>
 <main id="home" class="in">
-<div id="hero"><div id="ha" aria-hidden="true"></div><h1>Al-Quran</h1><p class="ar bis" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p><p class="sp">Bismillaahir-rahmaanir-raheem</p><p class="mn">In the name of Allah, the Beneficent, the Merciful.</p>
-<form class="find" data-find><input id="q" type="search" placeholder="Surah, verse (2:255) or a word" aria-label="Search the Quran" autocomplete="off"><button class="go">Search</button></form>
+<div id="hero"><div id="ha" aria-hidden="true"></div><h1><span class="xe">Al-Quran</span><span class="xb" lang="bn">আল-কুরআন</span></h1><p class="ar bis" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p><p class="sp">Bismillaahir-rahmaanir-raheem</p><p class="mn"><span class="xe">In the name of Allah, the Beneficent, the Merciful.</span><span class="xb" lang="bn">শুরু করছি আল্লাহর নামে যিনি পরম করুণাময়, অতি দয়ালু।</span></p>
+<form class="find" data-find><input id="q" type="search" aria-label="Search the Quran" autocomplete="off"><button class="go"><span class="xe">Search</span><span class="xb" lang="bn">খুঁজুন</span></button></form>
 <div id="cont"></div></div>
-<section><h2>New here? Begin with one of these</h2><ul class="start" id="start"></ul></section>
-<section id="saved" hidden><h2>Saved verses</h2><div id="savedl"></div></section>
-<section><div class="lh"><h2>The whole Quran</h2><div class="seg" id="by"><button type="button" data-by="s" aria-pressed="true">114 surahs</button><button type="button" data-by="j" aria-pressed="false">30 parts (juz)</button></div></div><div id="list"></div></section>
+<section><h2><span class="xe">New here? Begin with one of these</span><span class="xb" lang="bn">নতুন? এগুলোর যেকোনো একটি দিয়ে শুরু করুন</span></h2><ul class="start" id="start"></ul></section>
+<section id="saved" hidden><h2><span class="xe">Saved verses</span><span class="xb" lang="bn">সংরক্ষিত আয়াত</span></h2><div id="savedl"></div></section>
+<section><div class="lh"><h2><span class="xe">The whole Quran</span><span class="xb" lang="bn">সম্পূর্ণ কুরআন</span></h2><div class="seg" id="by"><button type="button" data-by="s" aria-pressed="true"><span class="xe">114 surahs</span><span class="xb" lang="bn">১১৪টি সূরা</span></button><button type="button" data-by="j" aria-pressed="false"><span class="xe">30 parts (juz)</span><span class="xb" lang="bn">৩০ পারা</span></button></div></div><div id="list"></div></section>
 </main>
 
 <style>
-#bar{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line)}
-#bar .in{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding-block:8px}
-.lk{display:inline-flex;align-items:center;min-height:44px;background:none;border:0;padding:0 4px;font-weight:700;color:var(--head);cursor:pointer;text-decoration:none}.lk:hover{text-decoration:underline;text-underline-offset:4px}
-#bar select{height:44px;border:1.500px solid var(--tq);border-radius:22px;background:var(--bg);padding:0 12px;max-width:250px}#bar #vs{max-width:130px}.sp1{flex:1}
-#opt{border:0;margin:0;padding:12px 0;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;border-bottom:1px solid var(--line)}
-#opt label{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}#opt input{width:20px;height:20px;accent-color:#15608b;margin:0}#opt .seg button{padding:0 13px}
-.mg{display:inline-flex;align-items:center;gap:10px}.sz{display:flex;gap:6px}.sz button{width:44px;height:44px;border-radius:50%;border:1.500px solid var(--tq);background:none;cursor:pointer;font-weight:700}
-#sh{text-align:center;margin-top:14px}#sh h2{font-size:clamp(36px,5.500vw,50px)}#sh .ar{text-align:center;font-size:34px;line-height:1.8;margin:6px 0 8px;color:var(--tqt)}#sh .ds{max-width:62ch;margin:12px auto 0;font-size:19px;text-wrap:pretty}#sh .mt{color:var(--soft);margin-top:4px}#sh .art{max-height:320px}
-.bn{font-family:"Hind Siliguri",sans-serif;font-size:calc(19px*var(--z,1));line-height:1.7;margin-top:8px}.pb{font-family:"Hind Siliguri",sans-serif;background:var(--wash);border-radius:14px;padding:14px 20px;margin-top:22px;font-size:calc(18px*var(--z,1));line-height:1.65}.pb b{color:var(--tqt);display:block}.bl{font-family:"Hind Siliguri",sans-serif;font-size:16px;min-height:44px;display:inline-flex;align-items:center}
+#opt{border:0;margin:0;padding:12px 0;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;border-bottom:1px solid var(--line)}
+#opt label{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}#opt input{width:20px;height:20px;accent-color:#15608b;margin:0}
+.sz{display:flex;gap:6px;margin-left:auto}.sz button{width:44px;height:44px;border-radius:50%;border:1.500px solid var(--tq);background:none;cursor:pointer;font-weight:700}
+#sh{text-align:center;margin-top:14px}#sh h2{font-size:clamp(36px,5.500vw,50px)}:root[data-lang=bn] #sh h2{font-family:"Hind Siliguri",sans-serif;font-weight:600}#sh .ar{text-align:center;font-size:34px;line-height:1.8;margin:6px 0 8px;color:var(--tqt)}#sh .ds{max-width:62ch;margin:12px auto 0;font-size:19px;text-wrap:pretty}#sh .mt{color:var(--soft);margin-top:4px}#sh .art{max-height:320px}
 #bs{text-align:center;padding-block:20px 4px}#bs .bis{font-size:34px;margin-bottom:14px}
-.v{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 18px;padding-block:24px 18px;border-bottom:1px solid var(--line);scroll-margin-top:74px;content-visibility:auto;contain-intrinsic-size:auto 260px}
-.v .star{width:52px;height:52px;margin-top:6px}.v .ar{font-size:calc(34px*var(--z,1));line-height:2.150;margin-bottom:18px}
-.tr{font-size:calc(22px*var(--z,1));font-weight:500;line-height:1.42;color:var(--tqt)}.en{font-size:calc(20px*var(--z,1));line-height:1.5;margin-top:6px}.ur{font-family:"Nastaliq",serif;direction:rtl;text-align:right;font-size:calc(20px*var(--z,1));line-height:2.300;margin-top:6px}
-.ac{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:8px;align-items:center}
-.pl{display:inline-flex;align-items:center;gap:10px;min-height:44px;border:0;background:none;padding:0;font-weight:700;cursor:pointer}.pl i{position:relative;width:30px;height:30px;border-radius:50%;background:var(--co);flex:none}.pl i::before,.pl i::after{content:"";position:absolute;left:8px;top:13.500px;width:14px;height:3px;background:#fff;border-radius:1px}.pl i::after{transform:rotate(90deg);transition:transform .15s}.pl[aria-expanded=true] i::after{transform:rotate(0)}.pl:hover span{text-decoration:underline;text-underline-offset:4px}
-.sv{min-height:44px;border:0;background:none;padding:0;cursor:pointer;color:var(--soft)}.sv[aria-pressed=true]{color:var(--cot);font-weight:700}.sv:hover{text-decoration:underline;text-underline-offset:4px}.sj{color:var(--cot);font-weight:500}
-.cx{background:var(--wash);border-radius:14px;padding:18px 22px 14px;margin-top:8px}.cx h4{margin:0 0 2px;font-size:17px;color:var(--head)}.cx p{max-width:66ch}.cx p+h4{margin-top:14px}.cx .wh{color:var(--soft);font-size:17px;margin-top:14px}.cx .ls{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:4px}.cx .ls a,.cx .ls button{display:inline-flex;align-items:center;min-height:44px;font-weight:500;font-size:17px}.cx .ls button{border:0;background:none;padding:0;text-decoration:underline;color:var(--head);cursor:pointer}
+.pa{margin-top:34px;padding:14px 20px 15px;background:var(--wash);border-left:4px solid var(--tq);border-radius:0 14px 14px 0}
+.pa .pk{font-size:15px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--tqt)}:root[data-lang=bn] .pa .pk{letter-spacing:0;text-transform:none;font-size:16px}
+.pa .ps{font-size:calc(18.500px*var(--z,1));line-height:1.55;margin-top:2px;max-width:70ch;text-wrap:pretty}:root[data-lang=bn] .pa .ps{line-height:1.75}
+.jz{display:flex;align-items:center;gap:14px;margin:30px 0 0;color:var(--soft);font-size:15px;font-weight:700;letter-spacing:.04em}.jz::before,.jz::after{content:"";flex:1;height:1px;background:var(--line)}
+.v{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 18px;padding-block:24px 14px;border-bottom:1px solid var(--line);scroll-margin-top:84px;content-visibility:auto;contain-intrinsic-size:auto 240px}
+.v .star{width:52px;height:52px;margin-top:6px}.v .ar{font-size:calc(34px*var(--z,1));line-height:2.150;margin-bottom:14px}
+.tr{font-size:calc(21px*var(--z,1));font-weight:500;line-height:1.42;color:var(--tqt)}
+.tl{font-size:calc(20px*var(--z,1));line-height:1.55;margin-top:8px;text-wrap:pretty}.tl.xb{font-family:"Hind Siliguri",sans-serif;line-height:1.8}
+.ur{font-family:"Nastaliq",serif;direction:rtl;text-align:right;font-size:calc(20px*var(--z,1));line-height:2.300;margin-top:8px}
+.nt{margin-top:12px;padding:2px 0 2px 14px;border-left:2px solid var(--tq);color:var(--soft);font-size:calc(16.500px*var(--z,1));line-height:1.55;max-width:70ch}.nt b{color:var(--head);margin-right:6px}
+.ac{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:6px;align-items:center}
+.ac button{min-height:44px;border:0;background:none;padding:0;cursor:pointer;color:var(--soft);font-size:16px}.ac button:hover{text-decoration:underline;text-underline-offset:4px;color:var(--head)}.sv[aria-pressed=true]{color:var(--cot)!important;font-weight:700}
+.sj{color:var(--cot);font-weight:700;font-size:16px;cursor:help;border-bottom:1px dotted currentColor}
 .on .star::before,.on .star::after{border-color:var(--co)}
 #nx{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding-block:28px 0}#nx .go{flex:0 1 auto}#nx .alt{background:none;color:var(--head);box-shadow:inset 0 0 0 1.500px var(--tq)}
-@media(max-width:600px){#bar .lk span{display:none}.sp1{display:none}#bar select#ss{flex:1}#bar #vs{flex:0 0 108px}.v{grid-template-columns:minmax(0,1fr);padding-top:16px}.v .star{width:46px;height:46px}.v .ar{font-size:calc(30px*var(--z,1))}.tr{font-size:calc(21px*var(--z,1))}.cx{padding:16px 16px 10px}#opt{gap:6px 16px}}
+@media(max-width:600px){.v{grid-template-columns:minmax(0,1fr);padding-top:16px}.v .star{width:46px;height:46px}.v .ar{font-size:calc(30px*var(--z,1))}.tr{font-size:calc(20px*var(--z,1))}.pa{padding:12px 14px}#opt{gap:0 16px}.sz{margin-left:0}}
 </style>
 <div id="read" hidden>
-<div id="bar"><div class="in"><a class="lk" href="#home" aria-label="All surahs">&#8592;&nbsp;<span>All surahs</span></a><select id="ss" aria-label="Surah"></select><select id="vs" aria-label="Go to verse"></select><span class="sp1"></span><a class="lk" href="#search">Search</a></div></div>
-<main class="in"><fieldset id="opt"><label><input type="checkbox" id="o-ar">Arabic</label><label><input type="checkbox" id="o-tr">English spelling</label><span class="mg"><span id="mgl">Meaning</span><div class="seg" id="o-mn" role="group" aria-labelledby="mgl"><button type="button" data-m="off">Off</button><button type="button" data-m="en">English</button><button type="button" data-m="bn" lang="bn">বাংলা</button><button type="button" data-m="ur" lang="ur">اردو</button></div></span><div class="sz"><button type="button" data-z="-1" aria-label="Smaller text">A&#8722;</button><button type="button" data-z="1" aria-label="Larger text">A+</button></div></fieldset>
+<main class="in"><fieldset id="opt"><legend hidden>Display</legend>
+<label><input type="checkbox" id="o-ar"><span class="xe">Arabic</span><span class="xb" lang="bn">আরবি</span></label>
+<label><input type="checkbox" id="o-tr"><span class="xe">English spelling</span><span class="xb" lang="bn">উচ্চারণ (ইংরেজি হরফে)</span></label>
+<label><input type="checkbox" id="o-tl"><span class="xe">Translation</span><span class="xb" lang="bn">বাংলা অনুবাদ</span></label>
+<label><input type="checkbox" id="o-sm"><span class="xe">Passage summaries</span><span class="xb" lang="bn">অংশের সারসংক্ষেপ</span></label>
+<label><input type="checkbox" id="o-nt"><span class="xe">Notes</span><span class="xb" lang="bn">টীকা</span></label>
+<label><input type="checkbox" id="o-ur"><span class="xe">Urdu too</span><span class="xb" lang="bn">উর্দু অনুবাদও</span></label>
+<div class="sz"><button type="button" data-z="-1" aria-label="Smaller text">A&#8722;</button><button type="button" data-z="1" aria-label="Larger text">A+</button></div></fieldset>
 <div id="sh"></div><div id="bs"></div><div id="vv" aria-live="polite"></div><nav id="nx" aria-label="Next and previous surah"></nav></main>
 </div>
 
 <style>
 #find{padding-top:28px;min-height:70vh}#find .find{margin:0 0 20px;max-width:none}.hit{display:block;padding-block:14px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}.hit b{color:var(--head)}.hit span{display:block}.hit .t{color:var(--tqt);font-weight:500}.hit mark{background:#cdeed9;color:#0e3d22;border-radius:3px;padding:0 2px}
-footer{margin-top:56px;background:var(--wash);border-radius:20px 20px 0 0}footer .in{padding-block:32px 40px}footer h2{font-size:26px;margin-bottom:10px}footer .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 40px;font-size:17px}footer h3{font-size:19px;margin-bottom:3px}
+footer{margin-top:56px;background:var(--wash);border-radius:20px 20px 0 0}footer .in{padding-block:32px 40px}footer h2{font-size:26px;margin-bottom:10px}footer .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 40px;font-size:17px}footer h3{font-size:19px;margin-bottom:3px}:root[data-lang=bn] footer h2,:root[data-lang=bn] footer h3,:root[data-lang=bn] h2,:root[data-lang=bn] #hero h1{font-family:"Hind Siliguri",sans-serif;font-weight:600}
 @media(max-width:700px){footer .g{grid-template-columns:1fr}}
 </style>
-<main id="find" class="in" hidden><a class="lk" href="#home">&#8592;&nbsp;All surahs</a><form class="find" data-find><input id="q2" type="search" placeholder="Surah, verse (2:255) or a word" aria-label="Search the Quran" autocomplete="off"><button class="go">Search</button></form><p id="fs" role="status"></p><div id="fr"></div></main>
+<main id="find" class="in" hidden><a class="lk" href="#home">&#8592;&nbsp;<span class="xe">All surahs</span><span class="xb" lang="bn">সব সূরা</span></a><form class="find" data-find><input id="q2" type="search" aria-label="Search the Quran" autocomplete="off"><button class="go"><span class="xe">Search</span><span class="xb" lang="bn">খুঁজুন</span></button></form><p id="fs" role="status"></p><div id="fr"></div></main>
 
-<footer><div class="in"><h2>About this copy</h2><div class="g">
+<footer><div class="in">
+<div class="xe"><h2>About this copy</h2><div class="g">
 <div><h3>Arabic</h3><p>Hafs reading, from the <a href="https://tanzil.net">Tanzil Quran Text</a> (Uthmani), copyright Tanzil Project, Creative Commons Attribution 3.0. All 6,236 verses were compared by computer with the King Fahd Complex text. One word, in 12:39 and 12:41, follows the King Fahd spelling. The small letters above the line are stopping signs.</p></div>
 <div><h3>English spelling</h3><p>Made from the Arabic by pronunciation rules, so it shows how words join when recited and how each verse sounds when you stop at its end. Long sounds are aa, ee, oo. The mark ‘ is the throat letter ‘ayn and ’ is a short catch in the voice. It is a learning aid: listen to a reciter or teacher for the exact sounds.</p></div>
-<div><h3>Meaning</h3><p>English: Marmaduke Pickthall, 1930. Its older words are his: thee and thou mean you, lo means look. Where online copies wrongly print “no Allah save Him”, his “no God save Him” is restored, and a few typing slips are fixed. Urdu: Fateh Muhammad Jalandhry. Bangla: a plain meaning written for this site, with the help of AI, for Al-Fatiha, surahs 93 to 114 and verses 2:255, 2:285 and 2:286. Elsewhere you get a short Bangla summary of each passage and a link to a full Bangla meaning on QuranEnc.</p></div>
-<div><h3>Context and notes</h3><p>The plain-words summaries, introductions and notes are short guides written for this site with the help of AI. The line drawings show places, plants, animals and objects from each surah, never people, prophets or angels. They are not the Quran and not a ruling. For study, follow the tafsir link inside each + box or ask a scholar you trust.</p></div>
-</div></div></footer>
+<div><h3>Translations</h3><p>Every verse is translated in full, line by line. English: Marmaduke Pickthall, 1930; his older words thee and thou mean you, and lo means look. Bangla: Muhiuddin Khan (মুহিউদ্দীন খান), as published by <a href="https://tanzil.net/trans/">Tanzil</a>. Urdu, optional: Fateh Muhammad Jalandhry. A translation conveys meaning; only the Arabic is the Quran.</p></div>
+<div><h3>Summaries and notes</h3><p>Each passage opens with one short summary, and some verses carry a note. These, and the surah introductions, were written for this site with the help of AI, in English and Bangla. They are reading guides, not tafsir and not a ruling. For study, read a full tafsir or ask a scholar you trust. The line drawings show places, plants, animals and objects, never people, prophets or angels.</p></div>
+</div></div>
+<div class="xb" lang="bn"><h2>এই সংস্করণ সম্পর্কে</h2><div class="g">
+<div><h3>আরবি</h3><p>হাফস কিরাআত, <a href="https://tanzil.net">তানযিল কুরআন টেক্সট</a> (উসমানি) থেকে, কপিরাইট তানযিল প্রজেক্ট, ক্রিয়েটিভ কমন্স অ্যাট্রিবিউশন ৩.০। ৬,২৩৬টি আয়াতই কম্পিউটারের সাহায্যে বাদশাহ ফাহাদ কমপ্লেক্সের মুসহাফের সাথে মেলানো হয়েছে। লাইনের উপরের ছোট চিহ্নগুলো ওয়াকফের (থামার) চিহ্ন।</p></div>
+<div><h3>উচ্চারণ</h3><p>আরবি থেকে তাজবিদের নিয়ম মেনে ইংরেজি হরফে লেখা, যাতে তেলাওয়াতে শব্দ কীভাবে মিলে যায় এবং আয়াতের শেষে থামলে কেমন শোনায় তা বোঝা যায়। এটি শেখার সহায়ক মাত্র: সঠিক উচ্চারণের জন্য কারী বা শিক্ষকের তেলাওয়াত শুনুন।</p></div>
+<div><h3>অনুবাদ</h3><p>প্রতিটি আয়াতের পূর্ণ অনুবাদ, আয়াত ধরে ধরে। বাংলা: মাওলানা মুহিউদ্দীন খান, <a href="https://tanzil.net/trans/">তানযিল</a>-এ প্রকাশিত। ইংরেজি: মারমাডিউক পিকথল, ১৯৩০। উর্দু (ঐচ্ছিক): ফতেহ মুহাম্মদ জালন্ধরী। অনুবাদ অর্থ পৌঁছে দেয়; কেবল আরবি পাঠই কুরআন।</p></div>
+<div><h3>সারসংক্ষেপ ও টীকা</h3><p>প্রতিটি অংশের শুরুতে একটি সংক্ষিপ্ত সারসংক্ষেপ আছে, আর কিছু আয়াতে টীকা আছে। এগুলো এবং সূরার পরিচিতি AI-এর সাহায্যে এই সাইটের জন্য লেখা। এগুলো পড়ার সহায়িকা, তাফসির বা ফতোয়া নয়। গভীর অধ্যয়নের জন্য পূর্ণ তাফসির পড়ুন বা নির্ভরযোগ্য আলেমের কাছে জিজ্ঞেস করুন।</p></div>
+</div></div>
+</div></footer>
 </div>
 
-<script src="meta.js"></script><script src="art.js"></script>
+<script src="meta.js"></script><script src="meta-bn.js"></script><script src="art.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),M=window.QMETA.s,NT=window.QMETA.notes,JZ=window.QMETA.juz;
@@ -135,64 +171,68 @@ const grow=()=>{
 };
 const vo=new ResizeObserver(grow);vo.observe(document.documentElement);vo.observe($("vl"));addEventListener("resize",grow);grow();
 $("ha").innerHTML=art(96,"60 20 900 300");
-const star=n=>`<span class="star"><u></u><i>${n}</i></span>`;
-const place=p=>/^mad/i.test(p)?"Madinah":"Makkah";
+const BD=window.QMETA.bdesc,BNT=window.QMETA.bnotes,BNM=window.QMETA.bname,BP=window.QMETA.bp;
+const root=document.documentElement;let L=root.dataset.lang==="bn"?"bn":"en";
+const X=(e,b)=>`<span class="xe">${e}</span><span class="xb" lang="bn">${b}</span>`;
+const bd=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]),N=n=>X(n,bd(n));
+const star=n=>`<span class="star"><u></u><i>${N(n)}</i></span>`;
+const mad=p=>/^mad/i.test(p),place=p=>X(mad(p)?"Madinah":"Makkah",mad(p)?"মাদানী":"মক্কী");
+const nm=i=>X(E(M[i-1][0]),E(BNM[i-1][0])),mean=i=>X(E(M[i-1][1]),E(BNM[i-1][1]));
+const plain=i=>L==="bn"?BNM[i-1][0]:M[i-1][0];
 const okRef=(s,a=1)=>s>=1&&s<=114&&a>=1&&a<=M[s-1][4];
 
 /* ---------- home ---------- */
-const START=[["1","Al-Fatiha","The prayer said in every rakat. 7 lines."],["112","Al-Ikhlas","Who Allah is, in 4 short lines."],["93","Ad-Duha","Comfort for a heavy heart."],["2-255","Ayat al-Kursi","The Throne Verse, known by heart by millions."],["55","Ar-Rahman","Mercy, gardens and a line that keeps returning."],["12","Yusuf","One complete story, from a well to a palace."],["19","Maryam","The births of Yahya and Isa."],["36","Ya-Sin","One of the most recited surahs."]];
-$("start").innerHTML=START.map(([h,t,d])=>`<li><a href="#${h}">${h==="2-255"?`<svg class="art" viewBox="230 0 540 310" aria-hidden="true">${ART.scene(41)}</svg>`:art(+h,"230 0 540 310")}<b>${t}</b><span>${d}</span></a></li>`).join("");
+const START=[["1","The prayer said in every rakat. 7 lines.","প্রতি রাকাতে পড়া দোয়া। ৭টি আয়াত।"],["112","Who Allah is, in 4 short lines.","আল্লাহ কে, চারটি ছোট আয়াতে।"],["93","Comfort for a heavy heart.","ভারাক্রান্ত হৃদয়ের সান্ত্বনা।"],["2-255","The Throne Verse, known by heart by millions.","আরশের আয়াত, কোটি মানুষের মুখস্থ।"],["55","Mercy, gardens and a line that keeps returning.","রহমত, জান্নাত আর বারবার ফিরে আসা একটি আয়াত।"],["12","One complete story, from a well to a palace.","একটি পূর্ণাঙ্গ কাহিনি, কূপ থেকে রাজপ্রাসাদ।"],["19","The births of Yahya and Isa.","ইয়াহইয়া ও ঈসা (আ.)-এর জন্ম।"],["36","One of the most recited surahs.","সবচেয়ে বেশি পঠিত সূরাগুলোর একটি।"]];
+$("start").innerHTML=START.map(([h,e,b])=>`<li><a href="#${h}">${h==="2-255"?`<svg class="art" viewBox="230 0 540 310" aria-hidden="true">${ART.scene(41)}</svg>`:art(+h,"230 0 540 310")}<b>${h==="2-255"?X("Ayat al-Kursi","আয়াতুল কুরসি"):nm(+h)}</b><span>${X(e,b)}</span></a></li>`).join("");
 let by="s";
 const list=()=>{
- $("list").innerHTML=by==="s"?M.map((m,i)=>`<a class="row" href="#${i+1}">${star(i+1)}<span><b>${E(m[0])}</b><small>${E(m[1])}, ${m[4]} verses</small></span><span class="ar" lang="ar">${E(m[2])}</span></a>`).join("")
- :JZ.map(([s,a],i)=>`<a class="row" href="#${s}-${a}">${star(i+1)}<span><b>Juz ${i+1}</b><small>Starts at ${E(M[s-1][0])} ${s}:${a}</small></span></a>`).join("");
+ $("list").innerHTML=by==="s"?M.map((m,i)=>`<a class="row" href="#${i+1}">${star(i+1)}<span><b>${nm(i+1)}</b><small>${X(`${E(m[1])}, ${m[4]} verses`,`${E(BNM[i][1])}, ${bd(m[4])} আয়াত`)}</small></span><span class="ar" lang="ar">${E(m[2])}</span></a>`).join("")
+ :JZ.map(([s,a],i)=>`<a class="row" href="#${s}-${a}">${star(i+1)}<span><b>${X("Juz "+(i+1),"পারা "+bd(i+1))}</b><small>${X(`Starts at ${E(M[s-1][0])} ${s}:${a}`,`শুরু: ${E(BNM[s-1][0])} ${bd(s)}:${bd(a)}`)}</small></span></a>`).join("");
  document.querySelectorAll("#by button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.by===by));
 };
 $("by").addEventListener("click",e=>{const b=e.target.closest("[data-by]");if(b){by=b.dataset.by;list()}});
 let saved=get("saved",[]).filter(x=>Array.isArray(x)&&okRef(x[0],x[1]));
 const home=()=>{
  const l=get("last",null);
- $("cont").innerHTML=l&&okRef(l[0],l[1])?`<a class="go" href="#${l[0]}-${l[1]}">Continue: ${E(M[l[0]-1][0])}, verse ${+l[1]}</a>`:`<a class="go" href="#1">Start reading</a>`;
+ $("cont").innerHTML=l&&okRef(l[0],l[1])?`<a class="go" href="#${l[0]}-${l[1]}">${X(`Continue: ${E(M[l[0]-1][0])}, verse ${+l[1]}`,`পড়া চালিয়ে যান: ${E(BNM[l[0]-1][0])}, আয়াত ${bd(+l[1])}`)}</a>`:`<a class="go" href="#1">${X("Start reading","পড়া শুরু করুন")}</a>`;
  $("saved").hidden=!saved.length;
- $("savedl").innerHTML=saved.map(([s,a])=>`<a class="lk" style="margin-right:22px" href="#${s}-${a}">${E(M[s-1][0])} ${s}:${a}</a>`).join("");
+ $("savedl").innerHTML=saved.map(([s,a])=>`<a class="lk" style="margin-right:22px" href="#${s}-${a}">${X(`${E(M[s-1][0])} ${s}:${a}`,`${E(BNM[s-1][0])} ${bd(s)}:${bd(a)}`)}</a>`).join("");
 };
 list();
 
 /* ---------- reader ---------- */
-const O=Object.assign({ar:true,tr:true,mn:"en",z:0},get("opt",{}));
+const O=Object.assign({ar:true,tr:true,tl:true,sm:true,nt:true,ur:false,z:0},get("opt",{}));
 let cur=0,data=null,job=0;const cache=new Map();
 const load=async s=>{if(cache.has(s))return cache.get(s);const r=await fetch(`d/p${window.QMETA.g[s-1]}.json`);if(!r.ok)throw new Error(r.status);const o=await r.json(),j=o[s];if(!Array.isArray(j)||j.length!==M[s-1][4])throw new Error("incomplete");for(const k in o)cache.set(+k,o[k]);return j};
-$("ss").innerHTML=M.map((m,i)=>`<option value="${i+1}">${i+1}. ${E(m[0])}</option>`).join("");
+const ssFill=()=>{const v=$("ss").value;$("ss").innerHTML=M.map((m,i)=>`<option value="${i+1}">${L==="bn"?bd(i+1)+". "+E(BNM[i][0]):(i+1)+". "+E(m[0])}</option>`).join("");if(v)$("ss").value=v};
+const vsFill=()=>{if(!cur)return;const v=$("vs").value;$("vs").innerHTML=Array.from({length:M[cur-1][4]},(_,i)=>`<option value="${i+1}">${L==="bn"?"আয়াত "+bd(i+1):"Verse "+(i+1)}</option>`).join("");if(v)$("vs").value=v};
+const OPT=["ar","tr","tl","sm","nt","ur"],CLS={ar:".ar",tr:".tr",tl:".tl",sm:".pa",nt:".nt",ur:".ur"};
 const opts=()=>{
- $("o-ar").checked=O.ar;$("o-tr").checked=O.tr;$("read").style.setProperty("--z",1+O.z*.12);
- document.querySelectorAll("#o-mn button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===O.mn));
- for(const [c,h] of [["ar",!O.ar],["tr",!O.tr],["en",O.mn!=="en"],["ur",O.mn!=="ur"],["bn",O.mn!=="bn"],["pb",O.mn!=="bn"],["bl",O.mn!=="bn"]])document.querySelectorAll("#vv ."+c+",#bs ."+c).forEach(x=>x.hidden=h);
+ if(!O.ar&&!O.tr&&!O.tl)O.tl=true;
+ for(const k of OPT){$("o-"+k).checked=O[k];document.querySelectorAll(`#vv ${CLS[k]},#bs ${CLS[k]}`).forEach(x=>x.hidden=!O[k])}
+ $("read").style.setProperty("--z",1+O.z*.12);
 };
-const BV=window.QMETA.bv,BP=window.QMETA.bp,bd=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]),enc=a=>`https://quranenc.com/en/browse/bengali_mokhtasar/${cur}/${a}`;
-const span=a=>{const P=M[cur-1][6];let i=P.length-1;while(P[i][0]>a)i--;return[i,P[i][0],i+1<P.length?P[i+1][0]-1:M[cur-1][4]]};
-const pbox=a=>{const [i,f,t]=span(a);return f===a&&!BV[cur+"-1"]?`<div class="pb" lang="bn"><b>সহজ কথায়, আয়াত ${bd(f)}${t>f?" থেকে "+bd(t):""}</b>${E(BP[cur-1][i])}</div>`:""};
-const verse=(v,i)=>{const a=i+1,id=cur+"-"+a,sv=saved.some(x=>x[0]===cur&&x[1]===a);
- return `${pbox(a)}<article class="v" id="v${id}" data-a="${a}">${star(a)}<div><p class="ar" lang="ar">${E(v[0]).replace(/ (?=[\u06D6-\u06DC])/g,"")}</p><p class="tr">${E(v[1])}</p><p class="en">${E(v[2])}</p><p class="ur" lang="ur">${E(v[3])}</p>${BV[id]?`<p class="bn" lang="bn">${E(BV[id])}</p>`:`<a class="bl" lang="bn" href="${enc(a)}" target="_blank" rel="noopener">এই আয়াতের পূর্ণ বাংলা অর্থ</a>`}
- <div class="ac"><button class="pl" type="button" aria-expanded="false"><i></i><span>Context and notes</span></button><button class="sv" type="button" aria-pressed="${sv}">${sv?"Saved":"Save"}</button>${v[6]?'<span class="sj">Place of sajda</span>':""}</div></div></article>`};
-const context=a=>{
- const m=M[cur-1],P=m[6],[i,f,t]=span(a),v=data[a-1],n=NT[cur+"-"+a];
- return `<div class="cx"><h4>In plain words (${f===t?"verse "+f:"verses "+f+" to "+t})</h4><p>${E(P[i][1])}</p>${O.mn==="bn"?`<p lang="bn" style="margin-top:6px">${E(BP[cur-1][i])}</p>`:""}${n?`<h4>About this verse</h4><p>${E(n)}</p>`:""}${v[6]?"<h4>Sajda</h4><p>Readers and listeners bow down once in sajda here. The schools differ on whether this is required or recommended, and on one or two of the places.</p>":""}
- <p class="wh">Revealed in the ${place(m[3])} period. Juz ${v[5]}, page ${v[4]} of the Madinah copy.</p>
- <div class="ls"><a href="https://quran.com/${cur}/${a}/tafsirs" target="_blank" rel="noopener">Full tafsir on Quran.com</a><a href="${enc(a)}" target="_blank" rel="noopener" lang="bn">বাংলা অর্থ ও ব্যাখ্যা</a><button type="button" class="cp">Copy verse</button></div></div>`};
-const calm=matchMedia("(prefers-reduced-motion:reduce)");
+const verse=(v,i,all)=>{
+ const a=i+1,id=cur+"-"+a,P=M[cur-1][6],pi=P.findIndex(p=>p[0]===a),sv=saved.some(x=>x[0]===cur&&x[1]===a),n=NT[id];
+ let h="";
+ if(pi>=0){const t=pi+1<P.length?P[pi+1][0]-1:M[cur-1][4];
+  h+=`<section class="pa"><p class="pk">${a===t?X("Verse "+a,"আয়াত "+bd(a)):X(`Verses ${a}–${t}`,`আয়াত ${bd(a)}–${bd(t)}`)}</p><p class="ps">${X(E(P[pi][1]),E(BP[cur-1][pi]))}</p></section>`}
+ if(i>0&&v[5]!==all[i-1][5])h+=`<p class="jz">${X("JUZ "+v[5],"পারা "+bd(v[5]))}</p>`;
+ return h+`<article class="v" id="v${id}" data-a="${a}">${star(a)}<div><p class="ar" lang="ar">${E(v[0]).replace(/ (?=[ۖ-ۜ])/g,"")}</p><p class="tr">${E(v[1])}</p><p class="tl xe">${E(v[2])}</p><p class="tl xb" lang="bn">${E(v[7])}</p><p class="ur" lang="ur">${E(v[3])}</p>${n?`<p class="nt">${X("<b>Note</b>"+E(n),"<b>টীকা</b>"+E(BNT[id]||n))}</p>`:""}
+ <div class="ac"><button class="sv" type="button" aria-pressed="${sv}">${sv?X("Saved","সংরক্ষিত"):X("Save","সংরক্ষণ করুন")}</button><button class="cp" type="button">${X("Copy","কপি করুন")}</button>${v[6]?`<span class="sj">${X("Place of sajda","সিজদার আয়াত")}</span>`:""}</div></div></article>`};
 const toVerse=a=>{const el=$("v"+cur+"-"+a);if(!el)return;document.querySelectorAll(".on").forEach(x=>x.classList.remove("on"));el.classList.add("on");el.scrollIntoView({block:"start"});requestAnimationFrame(()=>el.scrollIntoView({block:"start"}));$("vs").value=a};
 const open=async(s,a)=>{
  const me=++job;
  if(cur!==s||!data){
-  cur=s;data=null;const m=M[s-1];$("ss").value=s;
-  $("vs").innerHTML=Array.from({length:m[4]},(_,i)=>`<option value="${i+1}">Verse ${i+1}</option>`).join("");
-  const box=innerWidth<600?"170 0 660 340":"0 0 1000 340";$("wm").innerHTML=art(s,box);$("sh").innerHTML=`${art(s,box)}<p class="ar" lang="ar">${E(m[2])}</p><h2>${E(m[0])}</h2><p class="mt">Surah ${s}, ${m[4]} verses, ${place(m[3])} period</p><p class="ds">${E(m[5])}</p>`;
-  $("bs").innerHTML=s===1||s===9?"":'<p class="ar bis" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p><p class="tr">Bismillaahir-rahmaanir-raheem</p><p class="en">In the name of Allah, the Beneficent, the Merciful.</p><p class="bn" lang="bn">পরম করুণাময়, অতি দয়ালু আল্লাহর নামে।</p>';
-  $("vv").innerHTML='<p style="padding:30px 0">Opening the surah…</p>';$("nx").innerHTML="";scrollTo(0,0);opts();
-  let j;try{j=await load(s)}catch(e){if(me===job){cur=0;$("vv").innerHTML=`<p style="padding:30px 0">This surah did not load. Check your connection, then <button class="lk" type="button" id="again">try again</button>.</p>`;$("again").onclick=()=>open(s,a)}return}
+  cur=s;data=null;const m=M[s-1];$("ss").value=s;$("vs").innerHTML="";vsFill();
+  const box=innerWidth<600?"170 0 660 340":"0 0 1000 340";$("wm").innerHTML=art(s,box);
+  $("sh").innerHTML=`${art(s,box)}<p class="ar" lang="ar">${E(m[2])}</p><h2>${nm(s)}</h2><p class="mt">${X(`${E(m[1])} · Surah ${s} · ${m[4]} verses · `,`${E(BNM[s-1][1])} · সূরা ${bd(s)} · ${bd(m[4])} আয়াত · `)}${place(m[3])}</p><p class="ds">${X(E(m[5]),E(BD[s-1]))}</p>`;
+  $("bs").innerHTML=s===1||s===9?"":`<p class="ar bis" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p><p class="tr">Bismillaahir-rahmaanir-raheem</p><p class="tl xe">In the name of Allah, the Beneficent, the Merciful.</p><p class="tl xb" lang="bn">শুরু করছি আল্লাহর নামে যিনি পরম করুণাময়, অতি দয়ালু।</p>`;
+  $("vv").innerHTML=`<p style="padding:30px 0">${X("Opening the surah…","সূরাটি খোলা হচ্ছে…")}</p>`;$("nx").innerHTML="";scrollTo(0,0);opts();
+  let j;try{j=await load(s)}catch(e){if(me===job){cur=0;$("vv").innerHTML=`<p style="padding:30px 0">${X("This surah did not load. Check your connection, then","সূরাটি লোড হয়নি। ইন্টারনেট সংযোগ দেখে")} <button class="lk" type="button" id="again">${X("try again","আবার চেষ্টা করুন")}</button>.</p>`;$("again").onclick=()=>open(s,a)}return}
   if(me!==job)return;
   data=j;$("vv").innerHTML=j.map(verse).join("");
-  $("nx").innerHTML=(s>1?`<a class="go alt" href="#${s-1}">Previous: ${E(M[s-2][0])}</a>`:"<span></span>")+(s<114?`<a class="go" href="#${s+1}">Next: ${E(M[s][0])}</a>`:`<a class="go" href="#1">Begin again: ${E(M[0][0])}</a>`);
+  $("nx").innerHTML=(s>1?`<a class="go alt" href="#${s-1}">${X("Previous: ","আগের সূরা: ")}${nm(s-1)}</a>`:"<span></span>")+(s<114?`<a class="go" href="#${s+1}">${X("Next: ","পরের সূরা: ")}${nm(s+1)}</a>`:`<a class="go" href="#1">${X("Begin again: ","আবার শুরু: ")}${nm(1)}</a>`);
   opts();watch();
  }
  if(a>1||location.hash.includes("-"))toVerse(a);else scrollTo(0,0);
@@ -202,44 +242,62 @@ const open=async(s,a)=>{
 let wo=null;
 const watch=()=>{wo?.disconnect();wo=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const a=+e.target.dataset.a;$("vs").value=a;put("last",[cur,a])}},{rootMargin:"-20% 0px -70% 0px"});document.querySelectorAll(".v").forEach(v=>wo.observe(v))};
 $("vv").addEventListener("click",async e=>{
- const art=e.target.closest(".v");if(!art)return;const a=+art.dataset.a;
- const p=e.target.closest(".pl"),s=e.target.closest(".sv"),c=e.target.closest(".cp");
- if(p){const o=p.getAttribute("aria-expanded")==="true";p.setAttribute("aria-expanded",!o);if(o)art.querySelector(".cx").remove();else art.lastElementChild.insertAdjacentHTML("beforeend",context(a))}
- if(s){const i=saved.findIndex(x=>x[0]===cur&&x[1]===a);i<0?saved.push([cur,a]):saved.splice(i,1);put("saved",saved);s.setAttribute("aria-pressed",i<0);s.textContent=i<0?"Saved":"Save"}
- if(c){const v=data[a-1];try{await navigator.clipboard.writeText(`${v[0]}\n${v[1]}\n${O.mn==="ur"?v[3]:O.mn==="bn"&&BV[cur+"-"+a]||v[2]}\n(Quran ${cur}:${a})`);c.textContent="Copied"}catch(x){c.textContent="Copying is blocked here"}}
+ const el=e.target.closest(".v");if(!el)return;const a=+el.dataset.a;
+ const s=e.target.closest(".sv"),c=e.target.closest(".cp");
+ if(s){const i=saved.findIndex(x=>x[0]===cur&&x[1]===a);i<0?saved.push([cur,a]):saved.splice(i,1);put("saved",saved);s.setAttribute("aria-pressed",i<0);s.innerHTML=i<0?X("Saved","সংরক্ষিত"):X("Save","সংরক্ষণ করুন")}
+ if(c){const v=data[a-1],bn=L==="bn";try{await navigator.clipboard.writeText([v[0],O.tr&&v[1],bn?v[7]:v[2],bn?`(কুরআন ${bd(cur)}:${bd(a)}, অনুবাদ: মুহিউদ্দীন খান)`:`(Quran ${cur}:${a}, tr. Pickthall)`].filter(Boolean).join("\n"));c.innerHTML=X("Copied","কপি হয়েছে")}catch(x){c.innerHTML=X("Copying is blocked here","এখানে কপি করা যাচ্ছে না")}}
 });
-$("opt").addEventListener("change",()=>{O.ar=$("o-ar").checked;O.tr=$("o-tr").checked;if(!O.ar&&!O.tr&&O.mn==="off")O.mn="en";put("opt",O);opts()});
-$("opt").addEventListener("click",e=>{const m=e.target.closest("[data-m]"),z=e.target.closest("[data-z]");if(m)O.mn=m.dataset.m;if(O.mn==="off"&&!O.ar&&!O.tr)O.ar=true;if(z)O.z=Math.max(-2,Math.min(5,O.z+ +z.dataset.z));if(m||z){put("opt",O);opts()}});
+$("opt").addEventListener("change",()=>{for(const k of OPT)O[k]=$("o-"+k).checked;put("opt",O);opts()});
+$("opt").addEventListener("click",e=>{const z=e.target.closest("[data-z]");if(z){O.z=Math.max(-2,Math.min(5,O.z+ +z.dataset.z));put("opt",O);opts()}});
 const nav=h=>{if(location.hash==="#"+h)route();else location.hash=h};
 $("ss").addEventListener("change",e=>nav(e.target.value));$("vs").addEventListener("change",e=>nav(cur+"-"+e.target.value));
 
+/* ---------- language ---------- */
+const setLang=l=>{
+ L=l;root.dataset.lang=l;root.lang=l;put("lang",l);
+ document.querySelectorAll("#lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+ const ph=l==="bn"?"সূরা, আয়াত (২:২৫৫) বা কোনো শব্দ":"Surah, verse (2:255) or a word";$("q").placeholder=ph;$("q2").placeholder=ph;
+ ssFill();vsFill();title();
+ if(!$("find").hidden&&q.trim())find();
+};
+$("lang").addEventListener("click",e=>{const b=e.target.closest("[data-l]");if(b&&b.dataset.l!==L)setLang(b.dataset.l)});
+
 /* ---------- search ---------- */
 const fold=t=>t.toLowerCase().normalize("NFD").replace(/[^a-z0-9 ]/g,"").replace(/(.)\1+/g,"$1").replace(/dh/g,"z").replace(/o/g,"u").replace(/e/g,"i");
+const ascii=t=>t.replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d));
 let idx=null,q="";
+const say=(e,b)=>{$("fs").innerHTML=X(e,b)};
 const find=async()=>{
- const raw=q.trim();$("q2").value=q;$("fr").innerHTML="";
- if(!raw){$("fs").textContent="Type a word such as mercy, a name such as Yusuf, or a verse such as 2:255.";return}
+ const raw=ascii(q.trim());$("q2").value=q;$("fr").innerHTML="";
+ if(!raw){say("Type a word such as mercy, a name such as Yusuf, or a verse such as 2:255.","একটি শব্দ লিখুন (যেমন রহমত), একটি নাম (যেমন ইউসুফ), বা একটি আয়াত নম্বর (যেমন ২:২৫৫)।");return}
  const ref=raw.match(/^(\d{1,3})\s*[:\s.-]\s*(\d{1,3})$/)||raw.match(/^(\d{1,3})$/);
  if(ref&&okRef(+ref[1],+(ref[2]||1))){nav(ref[2]?`${+ref[1]}-${+ref[2]}`:`${+ref[1]}`);return}
- $("fs").textContent="Searching…";
- try{if(!idx){const r=await fetch("d/search.json");if(!r.ok)throw 0;idx=(await r.json()).map(x=>[...x,fold(x[2].replace(/-/g," "))])}}catch(e){$("fs").textContent="Search did not load. Check your connection and try again.";return}
- if(raw!==q.trim())return;
- const f=fold(raw),nm=fold(raw.replace(/^(surah?|sura)\s+/i,"")).replace(/ /g,""),lo=raw.toLowerCase(),re=new RegExp("(?<![a-z])"+lo.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i");
- const su=nm.length>1?M.map((m,i)=>[m,i+1]).filter(([m])=>fold(m[0]).replace(/ /g,"").includes(nm)||re.test(m[1])):[];
- const hits=idx.filter(x=>re.test(x[3])||(f.length>2&&x[4].includes(f)));
- $("fs").textContent=ref?"There is no verse with that number.":!su.length&&!hits.length?"Nothing found. Try a shorter word or another spelling.":`${hits.length} ${hits.length===1?"verse":"verses"}${hits.length>100?", showing the first 100":""}`;
+ say("Searching…","খোঁজা হচ্ছে…");
+ try{if(!idx){const r=await fetch("d/search.json");if(!r.ok)throw 0;idx=(await r.json()).map(x=>[...x,fold(x[2].replace(/-/g," "))])}}catch(e){say("Search did not load. Check your connection and try again.","খোঁজার তথ্য লোড হয়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।");return}
+ if(raw!==ascii(q.trim()))return;
+ const f=fold(raw),sn=fold(raw.replace(/^(surah?|sura)\s+/i,"")).replace(/ /g,""),lo=raw.toLowerCase().replace(/^সূরা\s+/,""),re=new RegExp("(?<![a-z])"+lo.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i");
+ const su=lo.length>1?M.map((m,i)=>[m,i+1]).filter(([m,i])=>(sn.length>1&&fold(m[0]).replace(/ /g,"").includes(sn))||re.test(m[1])||BNM[i-1][0].includes(lo)||BNM[i-1][1].includes(lo)):[];
+ const hits=idx.filter(x=>re.test(x[3])||re.test(x[4])||(f.length>2&&x[5].includes(f)));
+ const n=hits.length;
+ if(ref)say("There is no verse with that number.","এই নম্বরের কোনো আয়াত নেই।");
+ else if(!su.length&&!n)say("Nothing found. Try a shorter word or another spelling.","কিছু পাওয়া যায়নি। ছোট শব্দ বা অন্য বানানে চেষ্টা করুন।");
+ else say(`${n} ${n===1?"verse":"verses"}${n>100?", showing the first 100":""}`,`${bd(n)}টি আয়াত${n>100?", প্রথম ১০০টি দেখানো হচ্ছে":""}`);
  const mk=t=>{const m=re.exec(t);return m?E(t.slice(0,m.index))+"<mark>"+E(m[0])+"</mark>"+E(t.slice(m.index+m[0].length)):E(t)};
- $("fr").innerHTML=su.map(([m,i])=>`<a class="row" href="#${i}">${star(i)}<span><b>${E(m[0])}</b><small>${E(m[1])}, ${m[4]} verses</small></span><span class="ar" lang="ar">${E(m[2])}</span></a>`).join("")+hits.slice(0,100).map(x=>`<a class="hit" href="#${x[0]}-${x[1]}"><b>${E(M[x[0]-1][0])} ${x[0]}:${x[1]}</b><span class="t">${mk(x[2])}</span><span>${mk(x[3])}</span></a>`).join("");
+ const tx=x=>{const a=L==="bn"?x[4]:x[3],b=L==="bn"?x[3]:x[4];return !re.test(a)&&re.test(b)?b:a};
+ $("fr").innerHTML=su.map(([m,i])=>`<a class="row" href="#${i}">${star(i)}<span><b>${nm(i)}</b><small>${X(`${E(m[1])}, ${m[4]} verses`,`${E(BNM[i-1][1])}, ${bd(m[4])} আয়াত`)}</small></span><span class="ar" lang="ar">${E(m[2])}</span></a>`).join("")+hits.slice(0,100).map(x=>`<a class="hit" href="#${x[0]}-${x[1]}"><b>${nm(x[0])} ${N(x[0]+":"+x[1])}</b><span class="t">${mk(x[2])}</span><span>${mk(tx(x))}</span></a>`).join("");
 };
 document.querySelectorAll("[data-find]").forEach(f=>f.addEventListener("submit",e=>{e.preventDefault();q=f.querySelector("input").value;nav("search")}));
 
 /* ---------- views ---------- */
+let rt=null;
+const title=()=>{document.title=rt?`${plain(rt)} · ${L==="bn"?"আল-কুরআন":"Al-Quran"}`:L==="bn"?"আল-কুরআন":"Al-Quran"};
 const route=()=>{
  const h=location.hash.slice(1),m=h.match(/^(\d{1,3})(?:-(\d{1,3}))?$/),r=m&&okRef(+m[1],+(m[2]||1)),f=h==="search";
- $("home").hidden=r||f;$("read").hidden=!r;$("find").hidden=!f;$("wm").hidden=!r;
- document.title=r?`${M[+m[1]-1][0]}, Al-Quran`:"Al-Quran";
+ $("home").hidden=r||f;$("read").hidden=!r;$("find").hidden=!f;$("wm").hidden=!r;document.querySelector("#gh .rd").hidden=!r;
+ rt=r?+m[1]:null;title();
  if(r)open(+m[1],+(m[2]||1));else{job++;if(!data)cur=0;scrollTo(0,0);if(f){find();if(!q)$("q2").focus()}else home()}
 };
+setLang(L);
 addEventListener("hashchange",route);route();
 }
 </script>
