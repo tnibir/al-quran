@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Al-Quran</title>
+<meta name="claude:search" content="The complete Quran to read online: all 114 surahs and 6,236 verses in Arabic, English spelling (transliteration), English and Urdu meaning, with Bangla summaries and Bangla meaning for the short surahs. A plus button on every verse opens context and notes. Each surah has its own line drawing; green vines climb both sides. Has search, a juz list, bookmarks and continue reading.">
+<style>
+/* VOICE calm, welcoming, reverent
+   IDEA reading in a garden: leafy vines climb both edges of a plain white page
+   PICTURE a line drawing for every surah, clear at its head and faint behind its verses
+   COLOUR white, leaf green, river blue
+   TYPE El Messiri titles, Alegreya Sans text, Amiri Quran, Hind Siliguri for Bangla
+   LAYOUT vine | reading column | vine; on a phone the vine hangs along the top */
+@font-face{font-family:"El Messiri";src:url(f/title.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(f/text.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(f/text5.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(f/text7.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Amiri Quran";src:url(f/quran.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Hind Siliguri";src:url(f/bangla.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Nastaliq";src:url(f/urdu.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#071c22);--ink:light-dark(#12302f,#eaf6f1);--soft:light-dark(#4a6664,#a9c6c1);--line:light-dark(#d6e9e0,#1d4146);--wash:light-dark(#eff8f3,#0e2c31);--cob:light-dark(#15608b,#1a6b98);--head:light-dark(#124f74,#9bd3f2);--tq:light-dark(#3f9a68,#4fae7a);--tqt:light-dark(#1d7443,#7fd9a2);--co:light-dark(#2c8a4b,#2f9452);--cot:light-dark(#1d7443,#7fd9a2);--g:light-dark(#2c8a4b,#66c48a);--b:light-dark(#1d6f9f,#6fb9e0);--side:clamp(64px,11vw,160px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.5 "Alegreya Sans","Hind Siliguri",system-ui,sans-serif;overflow-x:clip}
+.art path{stroke-linecap:round;stroke-linejoin:round;fill:var(--bg)}.art .g{stroke:var(--g)}.art .b{stroke:var(--b)}.art path.o{fill:none}.art{display:block;width:100%}
+h1,h2,h3{font-family:"El Messiri",Georgia,serif;font-weight:600;line-height:1.15;margin:0;color:var(--head);text-wrap:balance}h2{font-size:32px}h3{font-size:23px}p{margin:0}
+a{color:var(--head)}button,input,select{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--co);outline-offset:2px}
+.ar{font-family:"Amiri Quran","Traditional Arabic",serif;direction:rtl;text-align:right}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.vine{position:fixed;top:0;bottom:0;width:var(--side);z-index:2;pointer-events:none;overflow:hidden}.vine svg,#top svg{display:block;width:100%;height:100%}.vine.l{left:0}.vine.r{right:0}
+#page{margin-inline:var(--side);position:relative}.in{max-width:900px;margin-inline:auto;padding-inline:clamp(16px,3.500vw,40px)}
+#top{display:none;height:74px;overflow:hidden}
+#wm{position:fixed;bottom:0;left:var(--side);right:var(--side);opacity:.17;pointer-events:none;z-index:0}#wm .art{max-width:1100px;margin-inline:auto}
+#home,#find,#read,footer{position:relative;z-index:1}
+@media(max-width:900px){:root{--side:clamp(52px,9vw,76px)}}@media(max-width:600px){.vine{display:none}:root{--side:0px}#top{display:block}}
+</style>
+<div class="vine l" aria-hidden="true"><svg id="vl"></svg></div><div class="vine r" aria-hidden="true"><svg id="vr"></svg></div>
+<div id="page">
+<div id="top" aria-hidden="true"><svg id="vt"></svg></div><div id="wm" aria-hidden="true"></div>
+
+<style>
+#hero{text-align:center;padding-block:clamp(14px,2.500vw,28px) 8px}#ha{max-width:620px;margin:0 auto}
+#hero h1{font-size:clamp(50px,8vw,76px);letter-spacing:-.01em}
+.bis{font-size:clamp(27px,4.600vw,42px);line-height:2;text-align:center;color:var(--ink)}
+#hero .bis{margin-bottom:16px}#hero .sp{font-size:21px;font-weight:500}#hero .mn{color:var(--soft)}
+.find{display:flex;gap:10px;max-width:600px;margin:26px auto 0}.find input{flex:1;height:54px;border:2px solid var(--tq);border-radius:27px;background:var(--bg);padding:0 22px;font-size:18px}.find input::placeholder{color:var(--soft);opacity:1}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;border:0;border-radius:27px;background:var(--cob);color:#fff;font-weight:700;text-decoration:none;cursor:pointer}.go:hover{filter:brightness(.88)}
+#cont{margin-top:20px}#home section{padding-block:34px 0}
+.start{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 22px}.start a{display:block;text-decoration:none;color:var(--ink)}.start .art{border-bottom:1.500px solid var(--tq);margin-bottom:10px}.start b{display:block;font-size:20px;color:var(--head);line-height:1.2}.start span{color:var(--soft);font-size:17px;line-height:1.3;display:block;margin-top:2px}.start a:hover b,.row:hover b{text-decoration:underline;text-underline-offset:4px}
+.star{position:relative;display:grid;place-items:center;width:46px;height:46px;font-weight:700;font-size:16px;color:var(--head);flex:none}.star::before,.star::after{content:"";position:absolute;inset:7px;background:var(--wash);border:1.500px solid var(--tq);border-radius:4px}.star::after{transform:rotate(45deg);border-radius:4px}.star i{position:relative;z-index:1;font-style:normal}.star u{position:absolute;inset:8.500px;background:var(--wash);z-index:1;border-radius:3px}
+.lh{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+.seg{display:flex;border:1.500px solid var(--tq);border-radius:22px;overflow:hidden}.seg button{border:0;background:none;min-height:44px;padding:0 17px;cursor:pointer;white-space:nowrap}.seg button[aria-pressed=true]{background:var(--cob);color:#fff;font-weight:700}
+#list{margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
+.row{display:grid;grid-template-columns:46px 1fr auto;gap:14px;align-items:center;min-height:74px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}.row b{font-size:20px;color:var(--head);line-height:1.2;display:block}.row small{font-size:16px;color:var(--soft);line-height:1.25;display:block}.row .ar{font-size:23px;line-height:1.7;color:var(--tqt)}
+@media(max-width:1000px){#list{grid-template-columns:1fr}.start{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.find{margin-top:20px}.find .go{padding:0 18px}}
+</style>
+<main id="home" class="in">
+<div id="hero"><div id="ha" aria-hidden="true"></div><h1>Al-Quran</h1><p class="ar bis" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p><p class="sp">Bismillaahir-rahmaanir-raheem</p><p class="mn">In the name of Allah, the Beneficent, the Merciful.</p>
+<form class="find" data-find><input id="q" type="search" placeholder="Surah, verse (2:255) or a word" aria-label="Search the Quran" autocomplete="off"><button class="go">Search</button></form>
+<div id="cont"></div></div>
+<section><h2>New here? Begin with one of these</h2><ul class="start" id="start"></ul></section>
+<section id="saved" hidden><h2>Saved verses</h2><div id="savedl"></div></section>
+<section><div class="lh"><h2>The whole Quran</h2><div class="seg" id="by"><button type="button" data-by="s" aria-pressed="true">114 surahs</button><button type="button" data-by="j" aria-pressed="false">30 parts (juz)</button></div></div><div id="list"></div></section>
+</main>
+
+<style>
+#bar{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line)}
+#bar .in{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding-block:8px}
+.lk{display:inline-flex;align-items:center;min-height:44px;background:none;border:0;padding:0 4px;font-weight:700;color:var(--head);cursor:pointer;text-decoration:none}.lk:hover{text-decoration:underline;text-underline-offset:4px}
+#bar select{height:44px;border:1.500px solid var(--tq);border-radius:22px;background:var(--bg);padding:0 12px;max-width:250px}#bar #vs{max-width:130px}.sp1{flex:1}
+#opt{border:0;margin:0;padding:12px 0;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;border-bottom:1px solid var(--line)}
+#opt label{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}#opt input{width:20px;height:20px;accent-color:#15608b;margin:0}#opt .seg button{padding:0 13px}
+.mg{display:inline-flex;align-items:center;gap:10px}.sz{display:flex;gap:6px}.sz button{width:44px;height:44px;border-radius:50%;border:1.500px solid var(--tq);background:none;cursor:pointer;font-weight:700}
+#sh{text-align:center;margin-top:14px}#sh h2{font-size:clamp(36px,5.500vw,50px)}#sh .ar{text-align:center;font-size:34px;line-height:1.8;margin:6px 0 8px;color:var(--tqt)}#sh .ds{max-width:62ch;margin:12px auto 0;font-size:19px;text-wrap:pretty}#sh .mt{color:var(--soft);margin-top:4px}#sh .art{max-height:320px}
+.bn{font-family:"Hind Siliguri",sans-serif;font-size:calc(19px*var(--z,1));line-height:1.7;margin-top:8px}.pb{font-family:"Hind Siliguri",sans-serif;background:var(--wash);border-radius:14px;padding:14px 20px;margin-top:22px;font-size:calc(18px*var(--z,1));line-height:1.65}.pb b{color:var(--tqt);display:block}.bl{font-family:"Hind Siliguri",sans-serif;font-size:16px;min-height:44px;display:inline-flex;align-items:center}
+#bs{text-align:center;padding-block:20px 4px}#bs .bis{font-size:34px;margin-bottom:14px}
+.v{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 18px;padding-block:24px 18px;border-bottom:1px solid var(--line);scroll-margin-top:74px;content-visibility:auto;contain-intrinsic-size:auto 260px}
+.v .star{width:52px;height:52px;margin-top:6px}.v .ar{font-size:calc(34px*var(--z,1));line-height:2.150;margin-bottom:18px}
+.tr{font-size:calc(22px*var(--z,1));font-weight:500;line-height:1.42;color:var(--tqt)}.en{font-size:calc(20px*var(--z,1));line-height:1.5;margin-top:6px}.ur{font-family:"Nastaliq",serif;direction:rtl;text-align:right;font-size:calc(20px*var(--z,1));line-height:2.300;margin-top:6px}
+.ac{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:8px;align-items:center}
+.pl{display:inline-flex;align-items:center;gap:10px;min-height:44px;border:0;background:none;padding:0;font-weight:700;cursor:pointer}.pl i{position:relative;width:30px;height:30px;border-radius:50%;background:var(--co);flex:none}.pl i::before,.pl i::after{content:"";position:absolute;left:8px;top:13.500px;width:14px;height:3px;background:#fff;border-radius:1px}.pl i::after{transform:rotate(90deg);transition:transform .15s}.pl[aria-expanded=true] i::after{transform:rotate(0)}.pl:hover span{text-decoration:underline;text-underline-offset:4px}
+.sv{min-height:44px;border:0;background:none;padding:0;cursor:pointer;color:var(--soft)}.sv[aria-pressed=true]{color:var(--cot);font-weight:700}.sv:hover{text-decoration:underline;text-underline-offset:4px}.sj{color:var(--cot);font-weight:500}
+.cx{background:var(--wash);border-radius:14px;padding:18px 22px 14px;margin-top:8px}.cx h4{margin:0 0 2px;font-size:17px;color:var(--head)}.cx p{max-width:66ch}.cx p+h4{margin-top:14px}.cx .wh{color:var(--soft);font-size:17px;margin-top:14px}.cx .ls{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:4px}.cx .ls a,.cx .ls button{display:inline-flex;align-items:center;min-height:44px;font-weight:500;font-size:17px}.cx .ls button{border:0;background:none;padding:0;text-decoration:underline;color:var(--head);cursor:pointer}
+.on .star::before,.on .star::after{border-color:var(--co)}
+#nx{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding-block:28px 0}#nx .go{flex:0 1 auto}#nx .alt{background:none;color:var(--head);box-shadow:inset 0 0 0 1.500px var(--tq)}
+@media(max-width:600px){#bar .lk span{display:none}.sp1{display:none}#bar select#ss{flex:1}#bar #vs{flex:0 0 108px}.v{grid-template-columns:minmax(0,1fr);padding-top:16px}.v .star{width:46px;height:46px}.v .ar{font-size:calc(30px*var(--z,1))}.tr{font-size:calc(21px*var(--z,1))}.cx{padding:16px 16px 10px}#opt{gap:6px 16px}}
+</style>
+<div id="read" hidden>
+<div id="bar"><div class="in"><a class="lk" href="#home" aria-label="All surahs">&#8592;&nbsp;<span>All surahs</span></a><select id="ss" aria-label="Surah"></select><select id="vs" aria-label="Go to verse"></select><span class="sp1"></span><a class="lk" href="#search">Search</a></div></div>
+<main class="in"><fieldset id="opt"><label><input type="checkbox" id="o-ar">Arabic</label><label><input type="checkbox" id="o-tr">English spelling</label><span class="mg"><span id="mgl">Meaning</span><div class="seg" id="o-mn" role="group" aria-labelledby="mgl"><button type="button" data-m="off">Off</button><button type="button" data-m="en">English</button><button type="button" data-m="bn" lang="bn">বাংলা</button><button type="button" data-m="ur" lang="ur">اردو</button></div></span><div class="sz"><button type="button" data-z="-1" aria-label="Smaller text">A&#8722;</button><button type="button" data-z="1" aria-label="Larger text">A+</button></div></fieldset>
+<div id="sh"></div><div id="bs"></div><div id="vv" aria-live="polite"></div><nav id="nx" aria-label="Next and previous surah"></nav></main>
+</div>
+
+<style>
+#find{padding-top:28px;min-height:70vh}#find .find{margin:0 0 20px;max-width:none}.hit{display:block;padding-block:14px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}.hit b{color:var(--head)}.hit span{display:block}.hit .t{color:var(--tqt);font-weight:500}.hit mark{background:#cdeed9;color:#0e3d22;border-radius:3px;padding:0 2px}
+footer{margin-top:56px;background:var(--wash);border-radius:20px 20px 0 0}footer .in{padding-block:32px 40px}footer h2{font-size:26px;margin-bottom:10px}footer .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 40px;font-size:17px}footer h3{font-size:19px;margin-bottom:3px}
+@media(max-width:700px){footer .g{grid-template-columns:1fr}}
+</style>
+<main id="find" class="in" hidden><a class="lk" href="#home">&#8592;&nbsp;All surahs</a><form class="find" data-find><input id="q2" type="search" placeholder="Surah, verse (2:255) or a word" aria-label="Search the Quran" autocomplete="off"><button class="go">Search</button></form><p id="fs" role="status"></p><div id="fr"></div></main>
+
+<footer><div class="in"><h2>About this copy</h2><div class="g">
+<div><h3>Arabic</h3><p>Hafs reading, from the <a href="https://tanzil.net">Tanzil Quran Text</a> (Uthmani), copyright Tanzil Project, Creative Commons Attribution 3.0. All 6,236 verses were compared by computer with the King Fahd Complex text. One word, in 12:39 and 12:41, follows the King Fahd spelling. The small letters above the line are stopping signs.</p></div>
+<div><h3>English spelling</h3><p>Made from the Arabic by pronunciation rules, so it shows how words join when recited and how each verse sounds when you stop at its end. Long sounds are aa, ee, oo. The mark ‘ is the throat letter ‘ayn and ’ is a short catch in the voice. It is a learning aid: listen to a reciter or teacher for the exact sounds.</p></div>
+<div><h3>Meaning</h3><p>English: Marmaduke Pickthall, 1930. Its older words are his: thee and thou mean you, lo means look. Where online copies wrongly print “no Allah save Him”, his “no God save Him” is restored, and a few typing slips are fixed. Urdu: Fateh Muhammad Jalandhry. Bangla: a plain meaning written for this site, with the help of AI, for Al-Fatiha, surahs 93 to 114 and verses 2:255, 2:285 and 2:286. Elsewhere you get a short Bangla summary of each passage and a link to a full Bangla meaning on QuranEnc.</p></div>
+<div><h3>Context and notes</h3><p>The plain-words summaries, introductions and notes are short guides written for this site with the help of AI. The line drawings show places, plants, animals and objects from each surah, never people, prophets or angels. They are not the Quran and not a ruling. For study, follow the tafsir link inside each + box or ask a scholar you trust.</p></div>
+</div></div></footer>
+</div>
+
+<script src="meta.js"></script><script src="art.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),M=window.QMETA.s,NT=window.QMETA.notes,JZ=window.QMETA.juz;
+const E=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const get=(k,d)=>{try{const v=JSON.parse(localStorage.getItem("quran-"+k));return v??d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem("quran-"+k,JSON.stringify(v))}catch(e){}};
+const ART=window.ART,art=(i,box="0 0 1000 340")=>`<svg class="art" viewBox="${box}" aria-hidden="true">${ART.scene(i)}</svg>`;
+/* ---------- climbing vines, drawn to fit the window ---------- */
+const vine=(W,H,seed,flip)=>{
+ let s=seed;const rnd=()=>(s=s*16807%2147483647)/2147483647,C=["#2f8f4e","#3fa35f","#58b573","#1f7a52","#7cc68a","#2a8c7a"];
+ const f=y=>W*(.40+.17*Math.sin(y/88+seed)+.06*Math.sin(y/31)),g=y=>W*(.40+.17*Math.sin(y/88+seed+2.6)+.05*Math.sin(y/27+1));
+ const line=h=>{let d="";for(let y=H+20;y>=-20;y-=10)d+=(d?"L":"M")+h(y).toFixed(1)+" "+y;return d};
+ const k=Math.min(1,W/120),leaf=(x,y,a,l,c)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(0)}) scale(${(l/40).toFixed(2)})"><path d="M0 0L8 0" stroke="#2b7a45" stroke-width="2"/><path d="M6 0C8 -16 24 -20 48 0C24 20 8 16 6 0Z" fill="${c}"/><path d="M6 0C8 -16 24 -20 48 0Z" fill="#fff" opacity=".2"/><path d="M8 0H42M18 0l7 -8M18 0l7 8M28 0l6 -6M28 0l6 6" stroke="#e7f7ea" stroke-width="1.100" fill="none" opacity=".8"/></g>`;
+ let a="",b="";
+ for(let y=H+6,i=0;y>-10;y-=(19+rnd()*9)*Math.max(.72,k),i++){const h=i%3===2?g:f,x=h(y),out=i%2?1:-1,l=(22+rnd()*22)*k;a+=leaf(x,y,out>0?-18-rnd()*50:198+rnd()*50,l,C[rnd()*C.length|0])}
+ for(let y=H-60-rnd()*60;y>30;y-=150+rnd()*110){const x=f(y),o=rnd()>.5?1:-1,r=6.500*k+1.500;
+  b+=`<path d="M${x.toFixed(1)} ${y.toFixed(1)}q${o*20*k} ${-6*k} ${o*28*k} ${-24*k}c${o*4*k} ${-14*k} ${-o*12*k} ${-14*k} ${-o*9*k} ${-3*k}" fill="none" stroke="#58b573" stroke-width="1.600"/>`;
+  const fx=g(y-60)-o*W*.12,fy=y-60;b+=`<path d="M${g(fy+14).toFixed(1)} ${(fy+14).toFixed(1)}L${fx.toFixed(1)} ${fy.toFixed(1)}" stroke="#2b7a45" stroke-width="1.600"/><g transform="translate(${fx.toFixed(1)} ${fy.toFixed(1)})">${[0,72,144,216,288].map(t=>`<ellipse cx="0" cy="${(-r).toFixed(1)}" rx="${(r*.62).toFixed(1)}" ry="${r.toFixed(1)}" fill="${y%2>1?"#3f9fd0":"#69b9e2"}" transform="rotate(${t})"/>`).join("")}<circle r="${(r*.42).toFixed(1)}" fill="#f4fbff"/></g>`}
+ return `<g ${flip?`transform="translate(${W} 0) scale(-1 1)"`:""}><path d="${line(g)}" fill="none" stroke="#6fb583" stroke-width="${(2.400*k+.6).toFixed(1)}"/><path d="${line(f)}" fill="none" stroke="#2b7a45" stroke-width="${(3.400*k+.8).toFixed(1)}" stroke-linecap="round"/>${a}${b}</g>`};
+const grow=()=>{
+ for(const [id,sd,fl] of [["vl",7,0],["vr",19,1]]){const e=$(id),W=e.clientWidth,H=e.clientHeight;if(W&&H&&e.dataset.k!==W+"x"+H){e.dataset.k=W+"x"+H;e.innerHTML=vine(W,H,sd,fl)}}
+ const t=$("vt"),w=t.clientWidth;if(w&&t.dataset.k!==""+w){t.dataset.k=w;t.innerHTML=`<g transform="translate(0 70) rotate(-90)">${vine(84,w,11,0)}</g>`}
+};
+const vo=new ResizeObserver(grow);vo.observe(document.documentElement);vo.observe($("vl"));addEventListener("resize",grow);grow();
+$("ha").innerHTML=art(96,"60 20 900 300");
+const star=n=>`<span class="star"><u></u><i>${n}</i></span>`;
+const place=p=>/^mad/i.test(p)?"Madinah":"Makkah";
+const okRef=(s,a=1)=>s>=1&&s<=114&&a>=1&&a<=M[s-1][4];
+
+/* ---------- home ---------- */
+const START=[["1","Al-Fatiha","The prayer said in every rakat. 7 lines."],["112","Al-Ikhlas","Who Allah is, in 4 short lines."],["93","Ad-Duha","Comfort for a heavy heart."],["2-255","Ayat al-Kursi","The Throne Verse, known by heart by millions."],["55","Ar-Rahman","Mercy, gardens and a line that keeps returning."],["12","Yusuf","One complete story, from a well to a palace."],["19","Maryam","The births of Yahya and Isa."],["36","Ya-Sin","One of the most recited surahs."]];
+$("start").innerHTML=START.map(([h,t,d])=>`<li><a href="#${h}">${h==="2-255"?`<svg class="art" viewBox="230 0 540 310" aria-hidden="true">${ART.scene(41)}</svg>`:art(+h,"230 0 540 310")}<b>${t}</b><span>${d}</span></a></li>`).join("");
+let by="s";
+const list=()=>{
+ $("list").innerHTML=by==="s"?M.map((m,i)=>`<a class="row" href="#${i+1}">${star(i+1)}<span><b>${E(m[0])}</b><small>${E(m[1])}, ${m[4]} verses</small></span><span class="ar" lang="ar">${E(m[2])}</span></a>`).join("")
+ :JZ.map(([s,a],i)=>`<a class="row" href="#${s}-${a}">${star(i+1)}<span><b>Juz ${i+1}</b><small>Starts at ${E(M[s-1][0])} ${s}:${a}</small></span></a>`).join("");
+ document.querySelectorAll("#by button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.by===by));
+};
+$("by").addEventListener("click",e=>{const b=e.target.closest("[data-by]");if(b){by=b.dataset.by;list()}});
+let saved=get("saved",[]).filter(x=>Array.isArray(x)&&okRef(x[0],x[1]));
+const home=()=>{
+ const l=get("last",null);
+ $("cont").innerHTML=l&&okRef(l[0],l[1])?`<a class="go" href="#${l[0]}-${l[1]}">Continue: ${E(M[l[0]-1][0])}, verse ${+l[1]}</a>`:`<a class="go" href="#1">Start reading</a>`;
+ $("saved").hidden=!saved.length;
+ $("savedl").innerHTML=saved.map(([s,a])=>`<a class="lk" style="margin-right:22px" href="#${s}-${a}">${E(M[s-1][0])} ${s}:${a}</a>`).join("");
+};
+list();
+
+/* ---------- reader ---------- */
+const O=Object.assign({ar:true,tr:true,mn:"en",z:0},get("opt",{}));
+let cur=0,data=null,job=0;const cache=new Map();
+const load=async s=>{if(cache.has(s))return cache.get(s);const r=await fetch(`d/p${window.QMETA.g[s-1]}.json`);if(!r.ok)throw new Error(r.status);const o=await r.json(),j=o[s];if(!Array.isArray(j)||j.length!==M[s-1][4])throw new Error("incomplete");for(const k in o)cache.set(+k,o[k]);return j};
+$("ss").innerHTML=M.map((m,i)=>`<option value="${i+1}">${i+1}. ${E(m[0])}</option>`).join("");
+const opts=()=>{
+ $("o-ar").checked=O.ar;$("o-tr").checked=O.tr;$("read").style.setProperty("--z",1+O.z*.12);
+ document.querySelectorAll("#o-mn button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===O.mn));
+ for(const [c,h] of [["ar",!O.ar],["tr",!O.tr],["en",O.mn!=="en"],["ur",O.mn!=="ur"],["bn",O.mn!=="bn"],["pb",O.mn!=="bn"],["bl",O.mn!=="bn"]])document.querySelectorAll("#vv ."+c+",#bs ."+c).forEach(x=>x.hidden=h);
+};
+const BV=window.QMETA.bv,BP=window.QMETA.bp,bd=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]),enc=a=>`https://quranenc.com/en/browse/bengali_mokhtasar/${cur}/${a}`;
+const span=a=>{const P=M[cur-1][6];let i=P.length-1;while(P[i][0]>a)i--;return[i,P[i][0],i+1<P.length?P[i+1][0]-1:M[cur-1][4]]};
+const pbox=a=>{const [i,f,t]=span(a);return f===a&&!BV[cur+"-1"]?`<div class="pb" lang="bn"><b>সহজ কথায়, আয়াত ${bd(f)}${t>f?" থেকে "+bd(t):""}</b>${E(BP[cur-1][i])}</div>`:""};
+const verse=(v,i)=>{const a=i+1,id=cur+"-"+a,sv=saved.some(x=>x[0]===cur&&x[1]===a);
+ return `${pbox(a)}<article class="v" id="v${id}" data-a="${a}">${star(a)}<div><p class="ar" lang="ar">${E(v[0]).replace(/ (?=[\u06D6-\u06DC])/g,"")}</p><p class="tr">${E(v[1])}</p><p class="en">${E(v[2])}</p><p class="ur" lang="ur">${E(v[3])}</p>${BV[id]?`<p class="bn" lang="bn">${E(BV[id])}</p>`:`<a class="bl" lang="bn" href="${enc(a)}" target="_blank" rel="noopener">এই আয়াতের পূর্ণ বাংলা অর্থ</a>`}
+ <div class="ac"><button class="pl" type="button" aria-expanded="false"><i></i><span>Context and notes</span></button><button class="sv" type="button" aria-pressed="${sv}">${sv?"Saved":"Save"}</button>${v[6]?'<span class="sj">Place of sajda</span>':""}</div></div></article>`};
+const context=a=>{
+ const m=M[cur-1],P=m[6],[i,f,t]=span(a),v=data[a-1],n=NT[cur+"-"+a];
+ return `<div class="cx"><h4>In plain words (${f===t?"verse "+f:"verses "+f+" to "+t})</h4><p>${E(P[i][1])}</p>${O.mn==="bn"?`<p lang="bn" style="margin-top:6px">${E(BP[cur-1][i])}</p>`:""}${n?`<h4>About this verse</h4><p>${E(n)}</p>`:""}${v[6]?"<h4>Sajda</h4><p>Readers and listeners bow down once in sajda here. The schools differ on whether this is required or recommended, and on one or two of the places.</p>":""}
+ <p class="wh">Revealed in the ${place(m[3])} period. Juz ${v[5]}, page ${v[4]} of the Madinah copy.</p>
+ <div class="ls"><a href="https://quran.com/${cur}/${a}/tafsirs" target="_blank" rel="noopener">Full tafsir on Quran.com</a><a href="${enc(a)}" target="_blank" rel="noopener" lang="bn">বাংলা অর্থ ও ব্যাখ্যা</a><button type="button" class="cp">Copy verse</button></div></div>`};
+const calm=matchMedia("(prefers-reduced-motion:reduce)");
+const toVerse=a=>{const el=$("v"+cur+"-"+a);if(!el)return;document.querySelectorAll(".on").forEach(x=>x.classList.remove("on"));el.classList.add("on");el.scrollIntoView({block:"start"});requestAnimationFrame(()=>el.scrollIntoView({block:"start"}));$("vs").value=a};
+const open=async(s,a)=>{
+ const me=++job;
+ if(cur!==s||!data){
+  cur=s;data=null;const m=M[s-1];$("ss").value=s;
+  $("vs").innerHTML=Array.from({length:m[4]},(_,i)=>`<option value="${i+1}">Verse ${i+1}</option>`).join("");
+  const box=innerWidth<600?"170 0 660 340":"0 0 1000 340";$("wm").innerHTML=art(s,box);$("sh").innerHTML=`${art(s,box)}<p class="ar" lang="ar">${E(m[2])}</p><h2>${E(m[0])}</h2><p class="mt">Surah ${s}, ${m[4]} verses, ${place(m[3])} period</p><p class="ds">${E(m[5])}</p>`;
+  $("bs").innerHTML=s===1||s===9?"":'<p class="ar bis" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p><p class="tr">Bismillaahir-rahmaanir-raheem</p><p class="en">In the name of Allah, the Beneficent, the Merciful.</p><p class="bn" lang="bn">পরম করুণাময়, অতি দয়ালু আল্লাহর নামে।</p>';
+  $("vv").innerHTML='<p style="padding:30px 0">Opening the surah…</p>';$("nx").innerHTML="";scrollTo(0,0);opts();
+  let j;try{j=await load(s)}catch(e){if(me===job){cur=0;$("vv").innerHTML=`<p style="padding:30px 0">This surah did not load. Check your connection, then <button class="lk" type="button" id="again">try again</button>.</p>`;$("again").onclick=()=>open(s,a)}return}
+  if(me!==job)return;
+  data=j;$("vv").innerHTML=j.map(verse).join("");
+  $("nx").innerHTML=(s>1?`<a class="go alt" href="#${s-1}">Previous: ${E(M[s-2][0])}</a>`:"<span></span>")+(s<114?`<a class="go" href="#${s+1}">Next: ${E(M[s][0])}</a>`:`<a class="go" href="#1">Begin again: ${E(M[0][0])}</a>`);
+  opts();watch();
+ }
+ if(a>1||location.hash.includes("-"))toVerse(a);else scrollTo(0,0);
+ put("last",[s,a]);
+};
+/* remember the verse being read */
+let wo=null;
+const watch=()=>{wo?.disconnect();wo=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const a=+e.target.dataset.a;$("vs").value=a;put("last",[cur,a])}},{rootMargin:"-20% 0px -70% 0px"});document.querySelectorAll(".v").forEach(v=>wo.observe(v))};
+$("vv").addEventListener("click",async e=>{
+ const art=e.target.closest(".v");if(!art)return;const a=+art.dataset.a;
+ const p=e.target.closest(".pl"),s=e.target.closest(".sv"),c=e.target.closest(".cp");
+ if(p){const o=p.getAttribute("aria-expanded")==="true";p.setAttribute("aria-expanded",!o);if(o)art.querySelector(".cx").remove();else art.lastElementChild.insertAdjacentHTML("beforeend",context(a))}
+ if(s){const i=saved.findIndex(x=>x[0]===cur&&x[1]===a);i<0?saved.push([cur,a]):saved.splice(i,1);put("saved",saved);s.setAttribute("aria-pressed",i<0);s.textContent=i<0?"Saved":"Save"}
+ if(c){const v=data[a-1];try{await navigator.clipboard.writeText(`${v[0]}\n${v[1]}\n${O.mn==="ur"?v[3]:O.mn==="bn"&&BV[cur+"-"+a]||v[2]}\n(Quran ${cur}:${a})`);c.textContent="Copied"}catch(x){c.textContent="Copying is blocked here"}}
+});
+$("opt").addEventListener("change",()=>{O.ar=$("o-ar").checked;O.tr=$("o-tr").checked;if(!O.ar&&!O.tr&&O.mn==="off")O.mn="en";put("opt",O);opts()});
+$("opt").addEventListener("click",e=>{const m=e.target.closest("[data-m]"),z=e.target.closest("[data-z]");if(m)O.mn=m.dataset.m;if(O.mn==="off"&&!O.ar&&!O.tr)O.ar=true;if(z)O.z=Math.max(-2,Math.min(5,O.z+ +z.dataset.z));if(m||z){put("opt",O);opts()}});
+const nav=h=>{if(location.hash==="#"+h)route();else location.hash=h};
+$("ss").addEventListener("change",e=>nav(e.target.value));$("vs").addEventListener("change",e=>nav(cur+"-"+e.target.value));
+
+/* ---------- search ---------- */
+const fold=t=>t.toLowerCase().normalize("NFD").replace(/[^a-z0-9 ]/g,"").replace(/(.)\1+/g,"$1").replace(/dh/g,"z").replace(/o/g,"u").replace(/e/g,"i");
+let idx=null,q="";
+const find=async()=>{
+ const raw=q.trim();$("q2").value=q;$("fr").innerHTML="";
+ if(!raw){$("fs").textContent="Type a word such as mercy, a name such as Yusuf, or a verse such as 2:255.";return}
+ const ref=raw.match(/^(\d{1,3})\s*[:\s.-]\s*(\d{1,3})$/)||raw.match(/^(\d{1,3})$/);
+ if(ref&&okRef(+ref[1],+(ref[2]||1))){nav(ref[2]?`${+ref[1]}-${+ref[2]}`:`${+ref[1]}`);return}
+ $("fs").textContent="Searching…";
+ try{if(!idx){const r=await fetch("d/search.json");if(!r.ok)throw 0;idx=(await r.json()).map(x=>[...x,fold(x[2].replace(/-/g," "))])}}catch(e){$("fs").textContent="Search did not load. Check your connection and try again.";return}
+ if(raw!==q.trim())return;
+ const f=fold(raw),nm=fold(raw.replace(/^(surah?|sura)\s+/i,"")).replace(/ /g,""),lo=raw.toLowerCase(),re=new RegExp("(?<![a-z])"+lo.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i");
+ const su=nm.length>1?M.map((m,i)=>[m,i+1]).filter(([m])=>fold(m[0]).replace(/ /g,"").includes(nm)||re.test(m[1])):[];
+ const hits=idx.filter(x=>re.test(x[3])||(f.length>2&&x[4].includes(f)));
+ $("fs").textContent=ref?"There is no verse with that number.":!su.length&&!hits.length?"Nothing found. Try a shorter word or another spelling.":`${hits.length} ${hits.length===1?"verse":"verses"}${hits.length>100?", showing the first 100":""}`;
+ const mk=t=>{const m=re.exec(t);return m?E(t.slice(0,m.index))+"<mark>"+E(m[0])+"</mark>"+E(t.slice(m.index+m[0].length)):E(t)};
+ $("fr").innerHTML=su.map(([m,i])=>`<a class="row" href="#${i}">${star(i)}<span><b>${E(m[0])}</b><small>${E(m[1])}, ${m[4]} verses</small></span><span class="ar" lang="ar">${E(m[2])}</span></a>`).join("")+hits.slice(0,100).map(x=>`<a class="hit" href="#${x[0]}-${x[1]}"><b>${E(M[x[0]-1][0])} ${x[0]}:${x[1]}</b><span class="t">${mk(x[2])}</span><span>${mk(x[3])}</span></a>`).join("");
+};
+document.querySelectorAll("[data-find]").forEach(f=>f.addEventListener("submit",e=>{e.preventDefault();q=f.querySelector("input").value;nav("search")}));
+
+/* ---------- views ---------- */
+const route=()=>{
+ const h=location.hash.slice(1),m=h.match(/^(\d{1,3})(?:-(\d{1,3}))?$/),r=m&&okRef(+m[1],+(m[2]||1)),f=h==="search";
+ $("home").hidden=r||f;$("read").hidden=!r;$("find").hidden=!f;$("wm").hidden=!r;
+ document.title=r?`${M[+m[1]-1][0]}, Al-Quran`:"Al-Quran";
+ if(r)open(+m[1],+(m[2]||1));else{job++;if(!data)cur=0;scrollTo(0,0);if(f){find();if(!q)$("q2").focus()}else home()}
+};
+addEventListener("hashchange",route);route();
+}
+</script>
+</body></html>
